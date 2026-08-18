@@ -127,6 +127,56 @@
   /* WARNING TEXT */
   #warningText{position:fixed;bottom:20%;left:50%;transform:translateX(-50%);z-index:105;display:none;pointer-events:none;
     font-family:'Creepster',cursive;font-size:1.4rem;color:#ef4444;text-shadow:0 0 20px #dc2626;animation:pulse2 1s infinite}
+
+  /* DIRECTION ARROW */
+  #dirArrow{position:fixed;top:15%;left:50%;transform:translateX(-50%);z-index:106;display:none;pointer-events:none;
+    font-size:2.8rem;color:#fbbf24;text-shadow:0 0 25px #f59e0b,0 0 50px #f59e0b;animation:bounce 1s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(12px)}}
+  #dirText{position:fixed;top:22%;left:50%;transform:translateX(-50%);z-index:106;display:none;pointer-events:none;
+    font-family:'Creepster',cursive;font-size:1.1rem;color:#fbbf24;text-shadow:0 0 15px #f59e0b;letter-spacing:1px}
+
+  /* LIVES DISPLAY */
+  #livesDisplay{position:fixed;bottom:16px;left:16px;z-index:100;display:none;pointer-events:none;
+    background:rgba(15,5,30,0.8);backdrop-filter:blur(10px);border:1px solid rgba(239,68,68,0.4);border-radius:14px;padding:8px 14px;
+    font-size:0.95rem;color:#fca5a5;box-shadow:0 4px 24px rgba(0,0,0,0.6)}
+  #livesDisplay .heart{transition:all 0.4s;display:inline-block}
+  #livesDisplay .heart.lost{opacity:0.2;filter:grayscale(1) drop-shadow(0 0 0 transparent);transform:scale(0.8)}
+
+  /* INVISIBLE INDICATOR */
+  #invisibleIndicator{position:fixed;bottom:50px;left:50%;transform:translateX(-50%);z-index:100;display:none;pointer-events:none;
+    font-family:'Creepster',cursive;font-size:1rem;color:#9b8dc7;text-shadow:0 0 15px #7c3aed;
+    background:rgba(15,5,30,0.7);border:1px solid rgba(168,85,247,0.3);border-radius:10px;padding:6px 16px;letter-spacing:1px;
+    animation:invisiblePulse 2s ease-in-out infinite}
+  @keyframes invisiblePulse{0%,100%{opacity:1;box-shadow:0 0 15px rgba(168,85,247,0.3)}50%{opacity:0.7;box-shadow:0 0 30px rgba(168,85,247,0.6)}}
+
+  /* ALL KEYS COLLECTED BANNER */
+  #keysBanner{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:110;display:none;pointer-events:none;
+    background:linear-gradient(135deg,rgba(34,197,94,0.25) 0%,rgba(22,163,74,0.35) 100%);
+    border:2px solid #22c55e;border-radius:20px;padding:28px 50px;text-align:center;
+    box-shadow:0 0 60px rgba(34,197,94,0.5);animation:bannerPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275)}
+  #keysBanner h2{font-family:'Creepster',cursive;font-size:2rem;color:#22c55e;text-shadow:0 0 25px #16a34a;margin-bottom:6px}
+  #keysBanner p{color:#bbf7d0;font-size:1.1rem;margin-bottom:4px}
+  #keysBanner .doorHint{color:#fbbf24;font-size:1rem;text-shadow:0 0 10px #f59e0b;margin-top:8px;animation:pulse2 1.5s infinite}
+  @keyframes bannerPop{0%{transform:translate(-50%,-50%) scale(0);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+  /* DOOR GUIDE ARROW */
+  #doorArrow{position:fixed;top:12%;left:50%;transform:translateX(-50%);z-index:108;display:none;pointer-events:none;
+    font-size:2.2rem;color:#22c55e;text-shadow:0 0 20px #16a34a,0 0 40px #16a34a;animation:bounce 1s ease-in-out infinite}
+  #doorGuideText{position:fixed;top:19%;left:50%;transform:translateX(-50%);z-index:108;display:none;pointer-events:none;
+    font-family:'Creepster',cursive;font-size:1rem;color:#22c55e;text-shadow:0 0 15px #16a34a;letter-spacing:1px;
+    background:rgba(15,30,15,0.7);border:1px solid rgba(34,197,94,0.4);border-radius:10px;padding:6px 18px}
+
+  /* DOOR COMPASS */
+  #doorCompass{position:fixed;bottom:60px;right:16px;z-index:100;display:none;pointer-events:none;
+    width:64px;height:64px;border-radius:50%;
+    background:rgba(15,30,15,0.85);border:2px solid rgba(34,197,94,0.5);
+    box-shadow:0 0 25px rgba(34,197,94,0.3)}
+  #doorCompass .arrow{position:absolute;top:50%;left:50%;width:0;height:0;
+    border-left:8px solid transparent;border-right:8px solid transparent;
+    border-bottom:28px solid #22c55e;transform-origin:bottom center;
+    filter:drop-shadow(0 0 6px #16a34a);transition:transform 0.15s}
+  #doorCompass .label{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);
+    font-size:0.55rem;color:#22c55e;font-family:'Creepster',cursive;letter-spacing:0.5px}
 </style>
 </head>
 <body>
@@ -138,7 +188,7 @@
   <span class="sg">👻</span><span class="sg">👻</span><span class="sg">🦇</span><span class="sg">🕷️</span>
   <h1>🏚️ Spooky Mansion</h1>
   <p class="subtitle">Solve 5 puzzles to escape... if you dare! 🔑</p>
-  <p class="subtitle2">⚠️ Beware the Shadow Monsters! You have 5 minutes to escape! ⚠️</p>
+  <p class="subtitle2">⚠️ Beware the Shadow Monsters! You have 3 lives and 5 minutes to escape! ⚠️</p>
   <button class="start-btn" id="startBtn">👻 Enter the Mansion</button>
   <div class="controls-info">
     <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move · <kbd>Mouse</kbd> Look · <kbd>Shift</kbd> Run · <kbd>E</kbd> Interact<br>
@@ -156,6 +206,18 @@
 <div id="lockPrompt"><p>🖱️ Click to look around</p></div>
 <div id="dangerMeter">👁️ THEY SEE YOU... RUN!</div>
 <div id="warningText">⚠️ Something is near...</div>
+<div id="dirArrow">⬇️</div>
+<div id="dirText">HEAD TOWARD THE MANSION ENTRANCE</div>
+<div id="livesDisplay">❤️❤️❤️</div>
+<div id="invisibleIndicator">👻 INVISIBLE - Shadow can't see you!</div>
+<div id="keysBanner">
+  <h2>🔑 ALL KEYS COLLECTED!</h2>
+  <p>The front door is now unlocked!</p>
+  <p class="doorHint">🚪 Go to the FRONT DOOR and press E to ESCAPE!</p>
+</div>
+<div id="doorArrow">⬇️</div>
+<div id="doorGuideText">FRONT DOOR → HEAD SOUTH</div>
+<div id="doorCompass"><div class="arrow"></div><div class="label">DOOR</div></div>
 
 <div id="quizModal">
   <div class="qs">
@@ -172,12 +234,12 @@
 
 <div id="caughtScreen">
   <h2>👤 CAUGHT!</h2>
-  <p>A shadow monster got you! Teleporting to safety...</p>
+  <p>A shadow monster got you! You have <span id="livesLeft">3</span> lives left. You're invisible for 30 seconds!</p>
 </div>
 
 <div id="gameOverScreen">
-  <h1>⏱️ TIME'S UP!</h1>
-  <p class="gs">The mansion has claimed another soul...</p>
+  <h1>💀 GAME OVER!</h1>
+  <p class="gs">The Shadow Monsters have claimed your soul... You ran out of lives!</p>
   <button class="pa pa2" onclick="location.reload()">🔄 Try Again</button>
 </div>
 
@@ -208,6 +270,11 @@ var darkWaveTimer = 0, isDark = false, darkDuration = 0;
 var caughtCooldown = 0;
 var heartbeatRate = 0;
 var shakeAmount = 0;
+var playerLives = 3;
+var invisibleTimer = 0;
+var dirArrowTimer = 10;
+var allKeysCollected = false;
+var keysGuideShown = false;
 
 // ====================== QUIZZES (HARDER) ======================
 var quizzes = [
@@ -226,11 +293,11 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.2;
+renderer.toneMappingExposure = 1.5;
 
 var scene = new THREE.Scene();
-scene.background = new THREE.Color(0x050010);
-scene.fog = new THREE.Fog(0x050010, 8, 30);
+scene.background = new THREE.Color(0x0a0020);
+scene.fog = new THREE.Fog(0x0a0020, 10, 35);
 
 var camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 100);
 camera.position.set(0, playerH, 18);
@@ -286,7 +353,7 @@ var matWood=new THREE.MeshStandardMaterial({color:0x4a2a12,roughness:0.7});
 var matDarkWood=new THREE.MeshStandardMaterial({color:0x2a1508,roughness:0.8});
 var matGold=new THREE.MeshStandardMaterial({color:0xdaa520,metalness:0.85,roughness:0.15});
 var matStone=new THREE.MeshStandardMaterial({color:0x444444,roughness:0.95});
-var matGrass=new THREE.MeshStandardMaterial({color:0x0f2a0f,roughness:1});
+var matGrass=new THREE.MeshStandardMaterial({color:0x1a3a1a,roughness:0.95});
 var matPath=new THREE.MeshStandardMaterial({color:0x333333,roughness:0.95});
 var matRed=new THREE.MeshStandardMaterial({color:0x6b0f0f});
 var matGreen=new THREE.MeshStandardMaterial({color:0x0f3a0f});
@@ -323,23 +390,48 @@ var WH=4,WT=0.25;
 addWallMesh(-5.5, WH/2, 6, 1, WH, WT);     // far left x=-6 to x=-5
 addWallMesh(-3, WH/2, 6, 2, WH, WT);        // between gaps x=-4 to x=-2 
 addWallMesh(4, WH/2, 6, 4, WH, WT);         // right of front door x=2 to x=6
-addWallMesh(0, 3.7, 6, 4, 0.6, WT);         // above front door
-addWallMesh(-4.5, 3.7, 6, 1, 0.6, WT);      // above basement passage
+// Visual-only overhead walls (no collision - these are above doorways)
+addMesh(new THREE.BoxGeometry(4,0.6,WT),matWall,0,3.7,6);        // above front door
+addMesh(new THREE.BoxGeometry(1,0.6,WT),matWall,-4.5,3.7,6);     // above basement passage
 
 // North wall (to gallery) z=-6
 addWallMesh(-4, WH/2, -6, 4, WH, WT);
 addWallMesh(4, WH/2, -6, 4, WH, WT);
-addWallMesh(0, 3.7, -6, 4, 0.6, WT);
+// Visual-only overhead (no collision)
+addMesh(new THREE.BoxGeometry(4,0.6,WT),matWall,0,3.7,-6);       // above gallery doorway
 
 // West wall (to library) x=-6
 addWallMesh(-6, WH/2, -4, WT, WH, 4);
 addWallMesh(-6, WH/2, 4, WT, WH, 4);
-addWallMesh(-6, 3.7, 0, WT, 0.6, 4);
+// Visual-only overhead (no collision)
+addMesh(new THREE.BoxGeometry(WT,0.6,4),matWall,-6,3.7,0);       // above library doorway
 
 // East wall (to dining) x=6
 addWallMesh(6, WH/2, -4, WT, WH, 4);
 addWallMesh(6, WH/2, 4, WT, WH, 4);
-addWallMesh(6, 3.7, 0, WT, 0.6, 4);
+// Visual-only overhead (no collision)
+addMesh(new THREE.BoxGeometry(WT,0.6,4),matWall,6,3.7,0);        // above dining doorway
+
+// ====================== DOORWAY FLOOR MARKERS ======================
+// Glowing strips on the floor at each doorway to guide the player
+var markerMat=new THREE.MeshStandardMaterial({color:0x9955cc,emissive:0x9955cc,emissiveIntensity:1.5,transparent:true,opacity:0.6});
+// North doorway (to gallery)
+addMesh(new THREE.BoxGeometry(3.5,0.02,0.3),markerMat,0,0.02,-5.85);
+// West doorway (to library)
+addMesh(new THREE.BoxGeometry(0.3,0.02,3.5),markerMat,-5.85,0.02,0);
+// East doorway (to dining)
+addMesh(new THREE.BoxGeometry(0.3,0.02,3.5),markerMat,5.85,0.02,0);
+// South front door
+addMesh(new THREE.BoxGeometry(3.5,0.02,0.3),markerMat,0,0.02,5.85);
+// Basement passage
+addMesh(new THREE.BoxGeometry(0.8,0.02,0.3),markerMat,-4.5,0.02,5.85);
+// Room label signs on floor (glowing text-like strips)
+var signMat2=new THREE.MeshStandardMaterial({color:0x7c3aed,emissive:0x7c3aed,emissiveIntensity:1,transparent:true,opacity:0.5});
+addMesh(new THREE.BoxGeometry(2.5,0.01,0.15),signMat2,0,0.02,-4);
+addMesh(new THREE.BoxGeometry(2.5,0.01,0.15),signMat2,-12,0.02,-4);
+addMesh(new THREE.BoxGeometry(2.5,0.01,0.15),signMat2,12,0.02,-4);
+addMesh(new THREE.BoxGeometry(2.5,0.01,0.15),signMat2,0,0.02,-14);
+addMesh(new THREE.BoxGeometry(2.5,0.01,0.15),signMat2,0,0.02,10);
 
 // LIBRARY
 addWallMesh(-17, WH/2, 0, WT, WH, 12);
@@ -369,6 +461,14 @@ addMesh(new THREE.SphereGeometry(0.1,8,8), matGold, 1.1, 1.6, 6.35);
 var lockLight = new THREE.PointLight(0xff2200, 2, 3);
 lockLight.position.set(0, 1.6, 6.4);
 scene.add(lockLight);
+
+// Door beacon - hidden until all keys collected
+var doorBeacon=new THREE.PointLight(0x22c55e,0,25);
+doorBeacon.position.set(0,4,6.2);
+scene.add(doorBeacon);
+var doorBeaconSpot=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,10),
+  new THREE.MeshStandardMaterial({color:0x22c55e,emissive:0x22c55e,emissiveIntensity:3}));
+doorBeaconSpot.position.set(0,4,6.2);doorBeaconSpot.visible=false;scene.add(doorBeaconSpot);
 
 // Basement passage sign
 var signMat = new THREE.MeshStandardMaterial({color:0x2a1508,emissive:0x331100,emissiveIntensity:0.3});
@@ -497,8 +597,13 @@ makeTree(-7,14);makeTree(8,16);makeTree(-9,22);makeTree(10,23);
 // Moon
 addMesh(new THREE.SphereGeometry(2.5,20,20),new THREE.MeshBasicMaterial({color:0xfff8e0}),18,28,-25);
 
+// Extra outdoor lights to guide the player
+var guideLight1=new THREE.PointLight(0x9955cc,1.8,18);guideLight1.position.set(0,3,18);scene.add(guideLight1);
+var guideLight2=new THREE.PointLight(0x9955cc,1.5,14);guideLight2.position.set(0,2.5,12);scene.add(guideLight2);
+var guideLight3=new THREE.PointLight(0x7744aa,1.2,12);guideLight3.position.set(0,2,8);scene.add(guideLight3);
+
 // ====================== LIGHTING ======================
-scene.add(new THREE.AmbientLight(0x1a0a2e,0.35));
+scene.add(new THREE.AmbientLight(0x1a0a2e,0.55));
 var lightData=[];
 function addRoomLight(color,intensity,dist,x,y,z){
   var l=new THREE.PointLight(color,intensity,dist);l.position.set(x,y,z);l.castShadow=true;scene.add(l);
@@ -509,8 +614,8 @@ addRoomLight(0x33aa66,1.5,14,-12,3.5,0);
 addRoomLight(0xdd7722,1.8,14,12,3.5,0);
 addRoomLight(0x5544aa,1.2,14,0,3.5,-12);
 addRoomLight(0xcc3311,1.0,14,0,3.5,12);
-addRoomLight(0x3333aa,0.6,25,0,6,20);
-var moonLight=new THREE.DirectionalLight(0x8888cc,0.2);moonLight.position.set(18,28,-25);scene.add(moonLight);
+addRoomLight(0x3333aa,1.2,30,0,6,20);
+var moonLight=new THREE.DirectionalLight(0x8888cc,0.6);moonLight.position.set(18,28,-25);scene.add(moonLight);
 
 // ====================== QUESTION ORBS ======================
 var orbs=[];
@@ -699,7 +804,16 @@ document.getElementById("startBtn").addEventListener("click",function(){
     document.getElementById("hud").classList.add("active");
     document.getElementById("crosshair").classList.add("active");
     document.getElementById("timerDisplay").style.display="block";
+    document.getElementById("livesDisplay").style.display="block";
+    document.getElementById("dirArrow").style.display="block";
+    document.getElementById("dirText").style.display="block";
+    updateLivesUI();
     lockMouse();getAudio().resume();startDrone();updateKeyUI();
+    // Hide direction arrow after 10 seconds
+    setTimeout(function(){
+      document.getElementById("dirArrow").style.display="none";
+      document.getElementById("dirText").style.display="none";
+    },10000);
   },1000);
 });
 canvas.addEventListener("click",function(){if(started&&!quizActive&&!won&&!gameOver)lockMouse()});
@@ -745,7 +859,23 @@ function handleAnswer(ans,qi,btn){
     var oPos=currentOrb.position;spawnKey(oPos.x+1,1.2,oPos.z);
     var allB=document.querySelectorAll(".ab");for(var bi=0;bi<allB.length;bi++)allB[bi].disabled=true;
     setTimeout(closeQuiz,1400);
-    if(keysFound>=totalKeys){wallBoxes.splice(doorColIdx,1);lockLight.color.set(0x00ff44);}
+    if(keysFound>=totalKeys){
+      wallBoxes.splice(doorColIdx,1);lockLight.color.set(0x00ff44);
+      allKeysCollected=true;
+      // Activate door beacon
+      doorBeacon.intensity=3;doorBeaconSpot.visible=true;
+      // Show ALL KEYS notification
+      document.getElementById("keysBanner").style.display="block";
+      // Show door guide arrow and compass
+      document.getElementById("doorArrow").style.display="block";
+      document.getElementById("doorGuideText").style.display="block";
+      document.getElementById("doorCompass").style.display="block";
+      // Hide the banner after 5 seconds, keep arrow and compass
+      setTimeout(function(){
+        document.getElementById("keysBanner").style.display="none";
+        keysGuideShown=true;
+      },5000);
+    }
   } else {
     btn.classList.add("wrong");sfxWrong();btn.disabled=true;showBoo();
   }
@@ -774,6 +904,14 @@ function playerCaught(){
   if(caughtCooldown>0)return;
   caughtCooldown=5;
 
+  playerLives--;
+  updateLivesUI();
+
+  if(playerLives<=0){
+    triggerGameOver("lives");
+    return;
+  }
+
   // Force close quiz if caught while answering
   if(quizActive){
     if(quizTimerInterval)clearInterval(quizTimerInterval);
@@ -784,6 +922,7 @@ function playerCaught(){
 
   sfxCaught();
   document.getElementById("redFlash").classList.add("flash");
+  document.getElementById("livesLeft").textContent=playerLives;
   document.getElementById("caughtScreen").classList.add("active");
   document.exitPointerLock();
   
@@ -791,20 +930,49 @@ function playerCaught(){
   if (shadows.length > 0) {
     var sh = shadows[0];
     sh.position.set(0, 1.2, 13);
-    sh.userData.currentTarget = 16; // Node 16 in patrol is {x: 0, z: 13}
+    sh.userData.currentTarget = 16;
     sh.userData.chasing = false;
     sh.userData.chaseTimer = 0;
   }
 
-  // Teleport to entrance after 2s
+  // Teleport to entrance after 2s and grant invisibility
   setTimeout(function(){
     camera.position.set(0,playerH,0);yaw=Math.PI;pitch=0;
     camera.quaternion.setFromEuler(new THREE.Euler(0,Math.PI,0,"YXZ"));
     document.getElementById("caughtScreen").classList.remove("active");
     document.getElementById("redFlash").classList.remove("flash");
+    // Hide direction arrows (already shown at start)
+    document.getElementById("dirArrow").style.display="none";
+    document.getElementById("dirText").style.display="none";
+    // Briefly show room guide after teleport
+    setTimeout(function(){
+      if(started&&!won&&!gameOver){
+        document.getElementById("dirArrow").style.display="block";
+        document.getElementById("dirText").textContent="EXPLORE: Library (Left) | Dining (Right) | Gallery (Front) | Basement (Back)";
+        document.getElementById("dirText").style.display="block";
+        setTimeout(function(){
+          document.getElementById("dirArrow").style.display="none";
+          document.getElementById("dirText").style.display="none";
+          document.getElementById("dirText").textContent="HEAD TOWARD THE MANSION ENTRANCE";
+        },6000);
+      }
+    },200);
+    // Re-show door guide if all keys were collected
+    if(allKeysCollected){
+      document.getElementById("doorArrow").style.display="block";
+      document.getElementById("doorGuideText").style.display="block";
+      document.getElementById("doorCompass").style.display="block";
+    }
+    // Grant 30 seconds of invisibility
+    invisibleTimer = 30;
+    document.getElementById("invisibleIndicator").style.display="block";
     // Penalize: lose 15 seconds
     gameTimer=Math.max(0,gameTimer-15);
-    if(started&&!won&&!gameOver)lockMouse();
+    if(started&&!won&&!gameOver){
+      lockMouse();
+      // Re-lock pointer after a short delay to ensure caught screen is gone
+      setTimeout(function(){if(started&&!won&&!gameOver)lockMouse();},200);
+    }
   },2000);
 }
 
@@ -815,18 +983,45 @@ function winGame(){
   document.getElementById("hud").classList.remove("active");
   document.getElementById("crosshair").classList.remove("active");
   document.getElementById("timerDisplay").style.display="none";
+  document.getElementById("livesDisplay").style.display="none";
   document.getElementById("lockPrompt").classList.remove("active");
+  document.getElementById("dirArrow").style.display="none";
+  document.getElementById("dirText").style.display="none";
+  document.getElementById("invisibleIndicator").style.display="none";
+  document.getElementById("doorArrow").style.display="none";
+  document.getElementById("doorGuideText").style.display="none";
+  document.getElementById("doorCompass").style.display="none";
+  document.getElementById("keysBanner").style.display="none";
+  doorBeacon.intensity=0;doorBeaconSpot.visible=false;
   startConfetti();
 }
 
-function triggerGameOver(){
+function triggerGameOver(reason){
   gameOver=true;document.exitPointerLock();
   sfxCaught();
+  var goTitle=document.querySelector("#gameOverScreen h1");
+  var goMsg=document.querySelector("#gameOverScreen .gs");
+  if(reason==="lives"){
+    goTitle.textContent="💀 GAME OVER!";
+    goMsg.textContent="The Shadow Monsters have claimed your soul... You ran out of lives!";
+  } else {
+    goTitle.textContent="⏱️ TIME'S UP!";
+    goMsg.textContent="The mansion has claimed another soul...";
+  }
   document.getElementById("gameOverScreen").classList.add("active");
   document.getElementById("hud").classList.remove("active");
   document.getElementById("crosshair").classList.remove("active");
   document.getElementById("timerDisplay").style.display="none";
+  document.getElementById("livesDisplay").style.display="none";
   document.getElementById("lockPrompt").classList.remove("active");
+  document.getElementById("dirArrow").style.display="none";
+  document.getElementById("dirText").style.display="none";
+  document.getElementById("invisibleIndicator").style.display="none";
+  document.getElementById("doorArrow").style.display="none";
+  document.getElementById("doorGuideText").style.display="none";
+  document.getElementById("doorCompass").style.display="none";
+  document.getElementById("keysBanner").style.display="none";
+  doorBeacon.intensity=0;doorBeaconSpot.visible=false;
 }
 
 function startConfetti(){
@@ -844,6 +1039,14 @@ function updateKeyUI(){
   document.getElementById("keyCount").textContent=keysFound;
   var c=document.getElementById("keyIcons");c.innerHTML="";
   for(var i=0;i<totalKeys;i++){var s=document.createElement("span");s.className="kic "+(i<keysFound?"found":"miss");s.textContent="🔑";c.appendChild(s);}
+}
+function updateLivesUI(){
+  var el=document.getElementById("livesDisplay");
+  var html="";
+  for(var i=0;i<3;i++){
+    html+='<span class="heart '+(i>=playerLives?"lost":"")+'">❤️</span>';
+  }
+  el.innerHTML="Lives: "+html;
 }
 
 function getCurrentRoom(){
@@ -869,9 +1072,18 @@ function gameLoop(){
   var timerEl=document.getElementById("timerDisplay");
   timerEl.textContent="⏱️ "+formatTime(gameTimer);
   if(gameTimer<=60) timerEl.classList.add("urgent"); else timerEl.classList.remove("urgent");
-  if(gameTimer<=0){triggerGameOver();return;}
+  if(gameTimer<=0){triggerGameOver("timer");return;}
 
   caughtCooldown-=dt;
+
+  // --- INVISIBILITY TIMER ---
+  if(invisibleTimer>0){
+    invisibleTimer-=dt;
+    if(invisibleTimer<=0){
+      invisibleTimer=0;
+      document.getElementById("invisibleIndicator").style.display="none";
+    }
+  }
 
   // --- WEB SLOW ZONES ---
   var inWeb=false;
@@ -945,7 +1157,7 @@ function gameLoop(){
   // Vignette intensity
   var vig=document.getElementById("vignette");
   if(isDark) vig.style.background="radial-gradient(ellipse at center,transparent 20%,rgba(0,0,0,0.9) 70%)";
-  else vig.style.background="radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,0.6) 100%)";
+  else vig.style.background="radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,0.45) 100%)";
 
   // --- ORBS ---
   canInteract=false;nearbyOrb=null;
@@ -978,15 +1190,19 @@ function gameLoop(){
     if(sDist<closestShadowDist) closestShadowDist=sDist;
 
     if(sd.chasing){
-      // Chase player
-      var cDir=new THREE.Vector3(playerPos.x-sh.position.x,0,playerPos.z-sh.position.z).normalize();
-      sh.position.x+=cDir.x*sd.speed*1.5*dt;
-      sh.position.z+=cDir.z*sd.speed*1.5*dt;
-      sh.lookAt(playerPos.x,sh.position.y,playerPos.z);
-      sd.chaseTimer-=dt;
-      if(sd.chaseTimer<=0||sDist>sd.chaseRange) sd.chasing=false;
-      // Catch player
-      if(sDist<sd.catchRange) playerCaught();
+      // Chase player - but skip if invisible
+      if(invisibleTimer>0){
+        sd.chasing=false;sd.chaseTimer=0;
+      } else {
+        var cDir=new THREE.Vector3(playerPos.x-sh.position.x,0,playerPos.z-sh.position.z).normalize();
+        sh.position.x+=cDir.x*sd.speed*1.5*dt;
+        sh.position.z+=cDir.z*sd.speed*1.5*dt;
+        sh.lookAt(playerPos.x,sh.position.y,playerPos.z);
+        sd.chaseTimer-=dt;
+        if(sd.chaseTimer<=0||sDist>sd.chaseRange) sd.chasing=false;
+        // Catch player
+        if(sDist<sd.catchRange) playerCaught();
+      }
     } else {
       // Patrol
       var target=sd.patrol[sd.currentTarget];
@@ -1000,8 +1216,8 @@ function gameLoop(){
         sh.position.z+=pDir.z*sd.speed*dt;
         sh.lookAt(target.x,sh.position.y,target.z);
       }
-      // Detect player
-      if(sDist<sd.detectionRange){
+      // Detect player - skip if invisible
+      if(sDist<sd.detectionRange && invisibleTimer<=0){
         sd.chasing=true;sd.chaseTimer=5;
       }
     }
@@ -1076,6 +1292,46 @@ function gameLoop(){
   if(keysFound>=totalKeys){
     frontDoor.rotation.y=Math.min(frontDoor.rotation.y+dt*0.5,Math.PI/3);
     lockLight.intensity=2+Math.sin(t*4)*0.5;
+    doorBeacon.intensity=2+Math.sin(t*3)*1;
+    doorBeaconSpot.material.emissiveIntensity=2+Math.sin(t*5)*1;
+
+    // Compass arrow: calculate angle from player to front door
+    var doorX=0,doorZ=6.2;
+    var dx=doorX-camera.position.x, dz=doorZ-camera.position.z;
+    var angleToDoor=Math.atan2(dx,dz);
+    var playerYaw=yaw;
+    var relAngle=angleToDoor-playerYaw;
+    // Normalize to [-PI, PI]
+    while(relAngle>Math.PI)relAngle-=Math.PI*2;
+    while(relAngle<-Math.PI)relAngle+=Math.PI*2;
+    // Rotate compass arrow
+    var compassArrow=document.querySelector("#doorCompass .arrow");
+    if(compassArrow) compassArrow.style.transform="translate(-50%,-100%) rotate("+(-relAngle*180/Math.PI)+"deg)";
+
+    // Door guide arrow direction: show correct arrow based on player position
+    var doorArrowEl=document.getElementById("doorArrow");
+    var doorGuideTextEl=document.getElementById("doorGuideText");
+    if(doorArrowEl&&keysGuideShown){
+      if(Math.abs(dx)<2&&dz<0){
+        // Door is behind and close - point down
+        doorArrowEl.textContent="⬆️";doorGuideTextEl.textContent="FRONT DOOR IS BEHIND YOU!";
+      } else if(Math.abs(dx)<2&&dz>0){
+        // Door is ahead - point up
+        doorArrowEl.textContent="⬇️";doorGuideTextEl.textContent="FRONT DOOR → KEEP GOING SOUTH";
+      } else if(dx>0){
+        // Door is to the left
+        doorArrowEl.textContent="⬅️";doorGuideTextEl.textContent="FRONT DOOR → GO LEFT (SOUTH-WEST)";
+      } else {
+        // Door is to the right
+        doorArrowEl.textContent="➡️";doorGuideTextEl.textContent="FRONT DOOR → GO RIGHT (SOUTH-EAST)";
+      }
+    }
+
+    // Hide guide when player reaches the door
+    if(doorDist<4&&keysGuideShown){
+      document.getElementById("doorArrow").style.display="none";
+      document.getElementById("doorGuideText").style.display="none";
+    }
   }
 
   // --- UI ---
